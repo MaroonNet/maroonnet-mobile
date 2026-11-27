@@ -1284,8 +1284,8 @@ struct MeshMapMK: View {
 									result += geoJSONOverlays
 									result += geofenceOverlays
 									result += terrainOverlays
-									// MaroonNet: the current search assignment, drawn as a maroon area.
-									result += AssignmentMapContent.overlays(for: AssignmentStore.shared.current)
+									// MaroonNet: every received sector; the current assignment in maroon on top.
+									result += AssignmentMapContent.overlays(in: AssignmentStore.shared)
 									return result
 								}
 

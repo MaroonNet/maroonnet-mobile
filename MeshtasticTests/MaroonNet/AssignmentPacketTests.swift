@@ -137,8 +137,15 @@ struct AssignmentPacketTests {
 		#expect(Self.decode(Self.packet(corners: Self.square, version: 2)) == nil)
 	}
 
+	@Test func readsTypeOneAsAssignmentAndTypeTwoAsReference() {
+		#expect(Self.decode(Self.packet(corners: Self.square, type: 1))?.isAssigned == true)
+		#expect(Self.decode(Self.packet(corners: Self.square, type: 2))?.isAssigned == false)
+		#expect(Self.decode(Self.example)?.isAssigned == true)
+	}
+
 	@Test func ignoresUnknownType() {
-		#expect(Self.decode(Self.packet(corners: Self.square, type: 2)) == nil)
+		#expect(Self.decode(Self.packet(corners: Self.square, type: 0)) == nil)
+		#expect(Self.decode(Self.packet(corners: Self.square, type: 3)) == nil)
 	}
 
 	@Test func ignoresTwoOr25Corners() {
