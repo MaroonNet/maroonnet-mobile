@@ -10,9 +10,9 @@ struct MeshtasticLogo: View {
 
 	@Environment(\.colorScheme) private var colorScheme
 
-	// The Meshtastic mark is the app's brand and is never swapped for event/edition artwork —
-	// not on Connect, not anywhere. Event branding lives in the Connect screen's device box
-	// (see Connect.swift), never in this top-left nav logo.
+	// MaroonNet: the top-left logo on every tab is the MaroonNet mark (asset "maroonnet-logo":
+	// maroon in light mode, white in dark mode). It is never swapped for event/edition artwork.
+	// Tapping it still opens Settings > About.
 	var body: some View {
 		Link(destination: URL(string: "meshtastic:///settings/about")!) {
 			standardLogo
@@ -24,12 +24,12 @@ struct MeshtasticLogo: View {
 		#if targetEnvironment(macCatalyst)
 			VStack {
 				if #available(iOS 26.0, macOS 26.0, *) {
-					Image(colorScheme == .dark ? "logo-white" : "logo-black")
+					Image("maroonnet-logo")
 						.resizable()
 						.foregroundColor(.accentColor)
 						.scaledToFit()
 				} else {
-					Image("logo-white")
+					Image("maroonnet-logo")
 						.resizable()
 						.foregroundColor(.accentColor)
 						.scaledToFit()
@@ -40,13 +40,13 @@ struct MeshtasticLogo: View {
 		#else
 		if #available(iOS 26.0, macOS 26.0, *) {
 			VStack {
-				Image(colorScheme == .dark ? "logo-white" : "logo-black")
+				Image("maroonnet-logo")
 					.resizable()
 					.scaledToFit()
 			}
 		} else {
 			VStack {
-				Image(colorScheme == .dark ? "logo-white" : "logo-black")
+				Image("maroonnet-logo")
 					.resizable()
 					.scaledToFit()
 			}
