@@ -2,9 +2,10 @@
 //  AssignmentMapContent.swift
 //  MaroonNet Field
 //
-//  MaroonNet: how search assignments appear on Meshtastic's map. Every sector the phone
-//  has received is drawn; the current assignment in maroon on top, the others as grey
-//  dashed outlines. A banner says whether the searcher is inside the current one.
+//  MaroonNet: how search sectors appear on Meshtastic's map. Every sector the phone has
+//  received is drawn with a light fill so it is easy to pick out: the current assignment in
+//  green on top, every other sector in red. A banner says whether the searcher is inside the
+//  current one.
 //
 
 import CoreLocation
@@ -15,17 +16,18 @@ import UIKit
 /// Builds the map overlays for the assignments the phone holds.
 @MainActor
 enum AssignmentMapContent {
-	/// MaroonNet maroon: the current assignment.
-	static let maroon = UIColor(red: 0.50, green: 0.0, blue: 0.13, alpha: 1)
+	/// The current assignment.
+	static let assignedColor = UIColor.systemGreen
 	/// Every other sector: reference sectors, and earlier assignments.
-	static let otherGrey = UIColor.systemGray
+	static let otherColor = UIColor.systemRed
 
 	/// Overlays already built, by id. Meshtastic's map redraws an overlay whenever it gets a new
 	/// object for it, so the same object is handed back until that sector or its role changes.
 	private static var cache: [String: ClusterMapOverlay] = [:]
 
-	/// Every assignment in `store`. The others first, as thin grey dashed outlines; the current
-	/// one last, so it is drawn on top, as a thick maroon outline with a light maroon fill.
+	/// Every sector in `store`. The others first, in red: a dashed outline (so they differ by
+	/// shape too, not only by colour) and a light red fill. The current assignment last, so it is
+	/// drawn on top: a thick green outline and a light green fill.
 	static func overlays(in store: AssignmentStore) -> [ClusterMapOverlay] {
 		let current = store.current
 		let others = store.assignments.values
@@ -50,14 +52,14 @@ enum AssignmentMapContent {
 		let polygon = MKPolygon(coordinates: &corners, count: corners.count)
 		let style = isCurrent
 			? ClusterMapOverlayStyle(
-				strokeUIColor: maroon,
-				fillUIColor: maroon.withAlphaComponent(0.15),
+				strokeUIColor: assignedColor,
+				fillUIColor: assignedColor.withAlphaComponent(0.25),
 				lineWidth: 3
 			)
 			: ClusterMapOverlayStyle(
-				strokeUIColor: otherGrey,
-				fillUIColor: otherGrey.withAlphaComponent(0.05),
-				lineWidth: 1.5,
+				strokeUIColor: otherColor,
+				fillUIColor: otherColor.withAlphaComponent(0.15),
+				lineWidth: 2,
 				lineDash: [6, 4]
 			)
 		let overlay = ClusterMapOverlay(id: key, overlay: polygon, style: style)
